@@ -86,14 +86,14 @@ After scanning all labels, press **Kaydet**. The system then, in order:
 
 1. Shows the plate / driver / route list. Enter the line number to select one; if it is not in the list, use **Yeni** to enter the plate, driver and route manually.
 2. Asks for the **number of pallets** if required (it cannot be 0).
-3. Creates the delivery, picks the labels and posts the goods issue. If processing takes a long time, a **Devam** screen appears; press Enter.
+3. Creates the delivery, picks the labels and posts the goods issue. If processing takes a long time, a **Devam** screen appears; press Enter so the handheld does not time out.
 4. If the delivery contains packaging, the **packaging screen** appears: check the quantities and press **Kaydet**.
 5. The last screen shows the shipment order's documents: order / scheduling agreement, delivery, goods issue.
 
 **Watch out:**
 
 - If saving gives an error, note the message and report it to the shipping supervisor with the BİM No. Sometimes an error message appears even though the process succeeded; have the status checked in the cockpit.
-- The delivery note is not printed from the handheld; the shipping supervisor prints it from the cockpit.
+- The delivery note is not printed from the handheld. In Turkish locations the delivery note is issued as an e-Waybill (GİB); in locations abroad the shipping supervisor prints it from the cockpit.
 
 ### 4.5 Cancelling
 
@@ -146,7 +146,7 @@ The scheduling agreement is not deleted; only its link to the shipment order is 
 
 1. Open `ZSD153`, select the **Mal girişleri** (Goods receipts) option and enter the **Alıcı ÜY**; optionally filter by BİM No and date.
 2. The upper list shows the shipment orders; below, the delivery documents are on the left and the packaging documents on the right.
-3. For the delivery, the invoice, import invoice, customs and inbound delivery must be completed in that order. The packaging also needs the import invoice, customs and inbound delivery.
+3. For the delivery, the invoice, import invoice, customs and inbound delivery must be completed in that order. The invoice is created outside this program, after goods issue. The packaging also needs the import invoice, customs and inbound delivery.
 4. Select the row and press **Mal Girişi**. The goods receipt is posted for the delivery and the packaging; if both are complete, the icon turns green.
 
 If the goods receipt is rejected: the goods issue at the sender is not complete or the inbound delivery has not been created.
@@ -176,7 +176,7 @@ Give the BİM No to the shipping supervisor. The status is checked in the cockpi
 There is no route maintenance for this sender / receiver. Enter it manually with **Yeni** and tell the key user about the missing maintenance.
 
 **No delivery note was printed.**
-The handheld does not print delivery notes. Use **İrsaliyeyi Yazdır** in the cockpit.
+The handheld does not print delivery notes. In Turkey the delivery note is an e-Waybill and is not printed on paper. Abroad, use **İrsaliyeyi Yazdır** in the cockpit.
 
 **The packaging screen did not appear.**
 If the delivery has no packaging material, the screen does not appear. If it has and the screen did not appear, do it in the cockpit with **Ambalaj Gönder**.

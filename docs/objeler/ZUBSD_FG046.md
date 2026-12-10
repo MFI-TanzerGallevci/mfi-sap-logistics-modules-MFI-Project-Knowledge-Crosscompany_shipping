@@ -18,7 +18,7 @@ Fonksiyon grubunun açıklaması *Sevk Emri Yaratma RF (ZMM246, ZSD153)*. PDA'da
 | `ZUBSD_FG046_002` | Write Plate No | `ZUBSD_P125_004` (teslimat yaratma sonrası), `ZUBSD_CL044` (ambalaj teslimatı) | VL02N BDC ile `LIKP-ZZSIGNI` (plaka) ve `LIKP-ZZEXTI1` (şoför) yazar, LIKP'yi okuyup sonucu doğrular. |
 | `ZUBSD_FG046_003` | Plate Determination | `ZUBSD_P125_004` `GET_ROUTE_INFORMATION` | `ZUBSD_T324`'ten aday plaka/şoför/rota listesi, ekran 500 (seçim) / 600 (yeni giriş). Seçilmezse `NO_CONFIG_FOUND`. |
 | `ZUBSD_FG046_004` | Plate Determination (fiilen palet sayısı) | `ZUBSD_P125_004` `GET_PALLET_COUNT` | `ZUBSD_T327-GET_PALLET` işaretliyse ekran 700'de palet sayısı alır. |
-| `ZUBSD_FG046_005` | Call Screen for Continue | `ZUBSD_P125_004` `CHECK_RUNTIME_PROGRESS` (240 sn), `ZUBSD_CL047` | Ekran 800 (*Devam*). Uzun süren kayıtta oturumu canlı tutmak için (amaç **teyit edilecek**). |
+| `ZUBSD_FG046_005` | Call Screen for Continue | `ZUBSD_P125_004` `CHECK_RUNTIME_PROGRESS` (240 sn), `ZUBSD_CL047` | Ekran 800 (*Devam*). Uzun süren kayıtta PDA oturumunun güvenlik nedeniyle zaman aşımına düşmemesi için (kullanıcı teyidi). |
 
 `_003`, `_004`, `_005` `I_CALL_GUI = X` ise popup (`STARTING AT 10 20`), değilse tam ekran açar. P125 bunu `SY-TCODE = 'ZSD153'` ile belirler; `ZMM246` altında PDA'da tam ekran gelir.
 
@@ -144,7 +144,7 @@ Lokasyon bazlı davranış bakım tablolarıyla yönetiliyor: `ZUBSD_T315` (sana
 
 | # | Bulgu | Etki |
 |---|-------|------|
-| B1 | `PRINT_DOCUMENTS` içinde `LV_FM_NAME` hiç doldurulmuyor; `IF lv_fm_name IS NOT INITIAL` (1343) hep yanlış. Ayrıca `PRINT_FORM`'a teslimat yerine `I_EBELN` geçiliyor (1397) ve `ZI02` dalında `BREAK tbasaraner` (1551) var. | PDA'dan irsaliye çıktısı fiilen basılmıyor. İrsaliyenin nereden basıldığı **teyit edilecek**. |
+| B1 | `PRINT_DOCUMENTS` içinde `LV_FM_NAME` hiç doldurulmuyor; `IF lv_fm_name IS NOT INITIAL` (1343) hep yanlış. Ayrıca `PRINT_FORM`'a teslimat yerine `I_EBELN` geçiliyor (1397) ve `ZI02` dalında `BREAK tbasaraner` (1551) var. | PDA'dan irsaliye çıktısı fiilen basılmıyor. Türkiye'de e-İrsaliye (GİB) kullanıldığı için etkisiz; yurtdışında irsaliye ZSD153'ten basılıyor (kullanıcı bilgisi, kurgu 4.7). |
 | B2 | `ZUBSD_FG046_002` VL02N'den sonra `DEQUEUE_ALL` çağırıyor. P125 bunu RF kaydı sırasında çağırdığı için FG046'nın BIM kilidi (`EZUBSD_T294`) de düşer; `MV_KYTNO_LOCK` dolu kalır. | Kayıttan sonra aynı BIM başka PDA'dan açılabilir (**teyit edilecek**). |
 | B3 | `SAVE_101` / `CANCEL_101` `PERFORM … IN PROGRAM` sonrasında `SY-SUBRC`'ye bakıyor (1207, 1225); bu değer formun son komutuna bağlı. | Başarılı kayıt `025` / `026` ile hatalı görünebilir ya da tersi. |
 | B4 | Etiket ekleme / çıkarmada koli başına ayrı 311 ve ayrı commit. Ortadaki bir koli hata verirse öncekiler geri alınmaz, `T293` yazılmaz. | Karışık palette stok kısmen sanal depoda kalabilir. |

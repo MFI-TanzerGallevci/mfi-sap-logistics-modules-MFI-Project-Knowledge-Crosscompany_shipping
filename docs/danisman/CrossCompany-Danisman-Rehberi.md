@@ -76,7 +76,7 @@ PDA, `PERFORM f_remote_call_rf_save IN PROGRAM zubsd_p125` ile kokpitin *Aktar* 
 | Palet sayısı dağıtımı | `WS_DELIVERY_UPDATE_2` (`ANZPK`) | |
 | Mal çıkışı | `WS_DELIVERY_UPDATE_2` (`WABUC`), `MSEG` 641 / 643 kontrolü; etiket lokasyonu alıcıya (`ZUBWM_CL011`), blokaj kalkar | 70; hata `020` / `021` |
 
-PDA'da süre 240 saniyeyi aşarsa `ZUBSD_FG046_005` *Devam* ekranını (800) açar.
+PDA'da süre 240 saniyeyi aşarsa `ZUBSD_FG046_005` *Devam* ekranını (800) açar; PDA oturumunun güvenlik nedeniyle zaman aşımına düşmemesi içindir.
 
 ### 4.3 Ambalaj (PDA ekran 400 / `ZSD153` *Ambalaj Gönder*)
 
@@ -93,7 +93,7 @@ Alıcı plant ile açılır. Liste BİM bazında iki zinciri gösterir:
 | Teslimat | `ZI_UBSD_CDS_024` | 10 mal çıkışı → 20 fatura → 30 ithalat faturası (`ZDT_T002`) → 40 gümrük (`ZDT_T004`) → 50 gelen teslimat → 60 mal girişi |
 | Ambalaj | `ZI_UBSD_CDS_029` | 10 sipariş → 20 ithalat faturası → 30 gümrük → 40 gelen teslimat → 50 mal girişi |
 
-*Mal Girişi* butonu: mal çıkışı tamam olmalı (`021`); ithalat teslimatında gelen teslimat zorunlu (`045`) ve giriş ona yapılır. `BAPI_GOODSMVT_CREATE` 101; depo teslimat planı kalem deposu, yoksa `T294-ALICI_DEPO`. Ambalaj girişi `ZUBSD_T311` deposuna (yoksa `9002`). `EKPO-WABWE` ve `MKPF-ZZPLKA` doğrudan güncellenir. Bu mod `T294-ZZSTATUS`'u yazmaz; 80 kokpit listesinde hesaplanır.
+*Mal Girişi* butonu: mal çıkışı tamam olmalı (`021`); ithalat teslimatında gelen teslimat zorunlu (`045`) ve giriş ona yapılır. `BAPI_GOODSMVT_CREATE` 101; depo teslimat planı kalem deposu, yoksa `T294-ALICI_DEPO`. Ambalaj girişi `ZUBSD_T311` deposuna (yoksa `9002`). Fatura bu programın dışında, mal çıkışından sonra kesilir; ileride programa alınması planlanıyor. `EKPO-WABWE` ve `MKPF-ZZPLKA` doğrudan güncellenir. Bu mod `T294-ZZSTATUS`'u yazmaz; 80 kokpit listesinde hesaplanır.
 
 ### 4.5 İrsaliye, geri alma, diğer butonlar (`ZSD153`)
 
@@ -107,6 +107,8 @@ Alıcı plant ile açılır. Liste BİM bazında iki zinciri gösterir:
 | Bloke Et/Kaldır (alt liste) | – | Seçili etiketlerin `BLKAJ` değerini tersine çevirir | – |
 
 PDA *İptal* ters kayıt → indirme → teslimat silme sırasını otomatik çalıştırır (`f_remote_call_rf_cancel`).
+
+**İrsaliye:** Türkiye lokasyonlarında GİB e-İrsaliye kullanıldığı için sistemden otomatik basılmaz. Yurtdışı lokasyonlarda program içinden (*İrsaliyeyi Yazdır*) basılır. PDA kaydından sonra çağrılan baskı kodu çalışmıyor (R2).
 
 ## 5. Statüler
 
@@ -216,7 +218,7 @@ Mesajlar aksi belirtilmedikçe `ZUBSD153_001` sınıfındandır.
 | # | Bulgu |
 |---|-------|
 | R1 | `EKPO-WABWE` ve `MKPF-ZZPLKA` doğrudan `UPDATE` ile yazılıyor. |
-| R2 | PDA'dan irsaliye basılmıyor (form FM adı boş); kodda `BREAK tbasaraner` var. |
+| R2 | PDA kaydından sonraki irsaliye baskısı çalışmıyor (form FM adı boş); kodda `BREAK tbasaraner` var. Türkiye'de e-İrsaliye nedeniyle etkisiz. |
 | R3 | PDA kaydında `DEQUEUE_ALL` BİM kilidini düşürebilir. |
 | R4 | PDA *Kaydet* / *İptal* sonucu yanlış değerlendirilebilir. |
 | R5 | `ZUBSD_T315` yoksa 311 sessizce atlanıyor; koli başına ayrı commit. |

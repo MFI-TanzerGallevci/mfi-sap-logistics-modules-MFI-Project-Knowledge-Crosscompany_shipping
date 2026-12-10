@@ -76,7 +76,7 @@ The PDA runs the cockpit's *Aktar* logic in the same session with `PERFORM f_rem
 | Pallet count distribution | `WS_DELIVERY_UPDATE_2` (`ANZPK`) | |
 | Goods issue | `WS_DELIVERY_UPDATE_2` (`WABUC`), `MSEG` 641 / 643 check; label location set to the receiving plant (`ZUBWM_CL011`), block removed | 70; error `020` / `021` |
 
-If the PDA run exceeds 240 seconds, `ZUBSD_FG046_005` opens the *Devam* (Continue) screen (800).
+If the PDA run exceeds 240 seconds, `ZUBSD_FG046_005` opens the *Devam* (Continue) screen (800); it keeps the PDA session from timing out for security reasons.
 
 ### 4.3 Packaging (PDA screen 400 / `ZSD153` *Ambalaj Gönder* (Send Packaging))
 
@@ -93,7 +93,7 @@ Opened with the receiving plant. The list shows two chains per BİM:
 | Delivery | `ZI_UBSD_CDS_024` | 10 goods issue → 20 invoice → 30 import invoice (`ZDT_T002`) → 40 customs (`ZDT_T004`) → 50 inbound delivery → 60 goods receipt |
 | Packaging | `ZI_UBSD_CDS_029` | 10 order → 20 import invoice → 30 customs → 40 inbound delivery → 50 goods receipt |
 
-*Mal Girişi* button: goods issue must be complete (`021`); for an import delivery the inbound delivery is mandatory (`045`) and the receipt is posted against it. `BAPI_GOODSMVT_CREATE` 101; the storage location is the scheduling agreement item storage location, otherwise `T294-ALICI_DEPO`. Packaging receipt goes to the `ZUBSD_T311` storage location (otherwise `9002`). `EKPO-WABWE` and `MKPF-ZZPLKA` are updated directly. This mode does not write `T294-ZZSTATUS`; 80 is calculated in the cockpit list.
+*Mal Girişi* button: goods issue must be complete (`021`); for an import delivery the inbound delivery is mandatory (`045`) and the receipt is posted against it. `BAPI_GOODSMVT_CREATE` 101; the storage location is the scheduling agreement item storage location, otherwise `T294-ALICI_DEPO`. Packaging receipt goes to the `ZUBSD_T311` storage location (otherwise `9002`). The invoice is created outside this program after goods issue; it is planned to be brought into the program later. `EKPO-WABWE` and `MKPF-ZZPLKA` are updated directly. This mode does not write `T294-ZZSTATUS`; 80 is calculated in the cockpit list.
 
 ### 4.5 Delivery note, reversal, other buttons (`ZSD153`)
 
@@ -107,6 +107,8 @@ Opened with the receiving plant. The list shows two chains per BİM:
 | Bloke Et/Kaldır (Block/Unblock) (sub-list) | – | Inverts the `BLKAJ` value of the selected labels | – |
 
 PDA *İptal* (Cancel) runs the sequence reversal → unloading → delivery deletion automatically (`f_remote_call_rf_cancel`).
+
+**Delivery note:** Turkish locations use the GİB e-Waybill (e-İrsaliye), so the delivery note is not printed from the system. Locations abroad print it from within the program (*İrsaliyeyi Yazdır*). The printing code called after a PDA save does not work (R2).
 
 ## 5. Statuses
 
@@ -216,7 +218,7 @@ Unless stated otherwise, messages are from class `ZUBSD153_001`.
 | # | Finding |
 |---|---------|
 | R1 | `EKPO-WABWE` and `MKPF-ZZPLKA` are written with a direct `UPDATE`. |
-| R2 | The delivery note is not printed from the PDA (form FM name empty); the code contains `BREAK tbasaraner`. |
+| R2 | The delivery note printing after a PDA save does not work (form FM name empty); the code contains `BREAK tbasaraner`. No effect in Turkey because of e-Waybill. |
 | R3 | `DEQUEUE_ALL` in the PDA save may release the BİM lock. |
 | R4 | The PDA *Kaydet* / *İptal* result may be evaluated incorrectly. |
 | R5 | Without `ZUBSD_T315`, 311 is silently skipped; separate commit per box. |

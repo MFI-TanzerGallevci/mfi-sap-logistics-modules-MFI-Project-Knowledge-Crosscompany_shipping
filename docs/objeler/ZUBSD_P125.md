@@ -158,7 +158,7 @@ P125 tarafı (`_003`):
 | `f_remote_call_rf_save` | `check_plant` → `get_alv_data` → `create_docs` (Aktar) → hata yoksa `good_receipt_docs` (aynı plantta 101; farklı plantta atlanır). Hata mesajı ilk E/A/X mesajıdır. |
 | `f_remote_call_rf_cancel` | `reverse_goods_mvm` → `cancel_pick_docs` → `cancel_documents`, her adım arası 1 sn bekleme; ilk hatada durur |
 
-RF'te tüm satırlar seçili sayılır (`MARK = X`). 240 saniyeyi aşan işlemlerde `ZUBSD_FG046_005` ekran 0800 çağrılır (`check_runtime_progress`, 5371; RF zaman aşımı önlemi olduğu düşünülüyor, teyit edilecek). Rota / palet popup'ları ZSD153 dışında tam ekran açılır.
+RF'te tüm satırlar seçili sayılır (`MARK = X`). 240 saniyeyi aşan işlemlerde `ZUBSD_FG046_005` ekran 0800 çağrılır (`check_runtime_progress`, 5371; PDA'da güvenlik ve zaman aşımı önlemi, kullanıcı teyidi). Rota / palet popup'ları ZSD153 dışında tam ekran açılır.
 
 ## 10. `ZUBSD_P125_UPDATE`
 
@@ -186,5 +186,5 @@ Seçim ekranı olmayan tek seferlik düzeltme programı: `T294-EBELN` ve `VBELN`
 - Plant numarasıyla satıcı ana verisi (`ZD06` siparişi için).
 - `ZUBSD_DM070/071/069`, `ZUBMM_DM204` domain metinleri.
 - `ZUBSD_CL044` ambalaj statü sabitleri (ambalaj gönderimi [ZUBSD_FG046 7. bölüm](ZUBSD_FG046.md#7-ambalaj-süreci-ekran-400)'de).
-- `ZUBSD_FG046_005` (ekran 0800) amacı.
-- Farklı plant ama aynı şirket kodu durumunda Mod 2 zincirinin (fatura adımı) nasıl çalıştığı.
+
+Kullanıcı bilgisi (2026-12-10): fatura mal çıkışından sonra bu programın dışında kesiliyor, ileride programa alınması planlanıyor. İrsaliye Türkiye'de e-İrsaliye (GİB) nedeniyle otomatik basılmıyor; yurtdışında program içinden basılıyor.

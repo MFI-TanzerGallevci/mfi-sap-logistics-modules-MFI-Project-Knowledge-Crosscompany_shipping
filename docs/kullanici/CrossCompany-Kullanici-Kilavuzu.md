@@ -86,14 +86,14 @@ Tüm etiketleri okuttuktan sonra **Kaydet**'e basın. Sistem sırasıyla:
 
 1. Plaka / şoför / rota listesini gösterir. Satır numarasını girip seçin; listede yoksa **Yeni** ile plaka, şoför ve rotayı elle girin.
 2. Gerekiyorsa **palet sayısını** sorar (0 olamaz).
-3. Teslimatı yaratır, etiketleri çeker ve mal çıkışını yapar. İşlem uzun sürerse **Devam** ekranı gelir; Enter'a basın.
+3. Teslimatı yaratır, etiketleri çeker ve mal çıkışını yapar. İşlem uzun sürerse **Devam** ekranı gelir; PDA'nın zaman aşımına düşmemesi için Enter'a basın.
 4. Teslimatta ambalaj varsa **ambalaj ekranı** gelir: miktarları kontrol edip **Kaydet**'e basın.
 5. Son ekranda sevk emrinin belgeleri görünür: sipariş / plan, teslimat, mal çıkışı.
 
 **Dikkat:**
 
 - Kayıt hata verirse mesajı not edin ve sevkiyat sorumlusuna BİM No ile bildirin. Bazen işlem başarılı olduğu halde hata mesajı görünebilir; durumu kokpitte kontrol ettirin.
-- PDA'dan irsaliye basılmaz; irsaliyeyi sevkiyat sorumlusu kokpitten basar.
+- PDA'dan irsaliye basılmaz. Türkiye lokasyonlarında irsaliye e-İrsaliye (GİB) ile düzenlenir; yurtdışı lokasyonlarda sevkiyat sorumlusu kokpitten basar.
 
 ### 4.5 İptal
 
@@ -146,7 +146,7 @@ Teslimat planı silinmez, yalnızca sevk emriyle bağı kopar.
 
 1. `ZSD153`'ü açın, **Mal girişleri** seçeneğini işaretleyin, **Alıcı ÜY**'yi girin; isterseniz BİM No ve tarihle süzün.
 2. Üst listede sevk emirleri, altta solda teslimat belgeleri, sağda ambalaj belgeleri görünür.
-3. Teslimat için sırasıyla fatura, ithalat faturası, gümrük ve gelen teslimat tamamlanmış olmalıdır. Ambalaj için de ithalat faturası, gümrük ve gelen teslimat gerekir.
+3. Teslimat için sırasıyla fatura, ithalat faturası, gümrük ve gelen teslimat tamamlanmış olmalıdır. Fatura bu programın dışında, mal çıkışından sonra kesilir. Ambalaj için de ithalat faturası, gümrük ve gelen teslimat gerekir.
 4. Satırı seçip **Mal Girişi**'ne basın. Teslimatın ve ambalajın mal girişi yapılır; her ikisi tamamsa ikon yeşil olur.
 
 Mal girişi reddedilirse: gönderende mal çıkışı tamamlanmamış ya da gelen teslimat yaratılmamıştır.
@@ -176,7 +176,7 @@ BİM No'yu sevkiyat sorumlusuna verin. Kokpitte statüye bakılır ve **Aktar** 
 Bu gönderen / alıcı için rota bakımı yok. **Yeni** ile elle girin ve key user'a bakımı bildirin.
 
 **İrsaliye çıkmadı.**
-PDA irsaliye basmaz. Kokpitte **İrsaliyeyi Yazdır** kullanın.
+PDA irsaliye basmaz. Türkiye'de irsaliye e-İrsaliye ile düzenlenir, kağıt basılmaz. Yurtdışında kokpitte **İrsaliyeyi Yazdır** kullanın.
 
 **Ambalaj ekranı gelmedi.**
 Teslimatta ambalaj malzemesi yoksa ekran gelmez. Varsa ve gelmediyse kokpitte **Ambalaj Gönder** ile yapın.

@@ -80,7 +80,7 @@ Adımlar sırayla çalışır, hata olan adımda durur ve sonraki denemede kald�
 6. Etiketler `ZUBSD_P174` ile teslimata çekilir. → 60
 7. Palet sayısı teslimatlara dağıtılır, mal çıkışı (641 / 643) yapılır, etiket lokasyonu alıcıya çevrilir ve blokaj kalkar. → 70
 
-PDA'da işlem 240 saniyeyi aşarsa *Devam* ekranı (800) çıkar. PDA kaydı sonunda mal girişi adımı da çağrılır ama farklı plant için atlanır.
+PDA'da işlem 240 saniyeyi aşarsa *Devam* ekranı (800) çıkar: PDA oturumunun güvenlik nedeniyle zaman aşımına düşmemesi için (kullanıcı teyidi). PDA kaydı sonunda mal girişi adımı da çağrılır ama farklı plant için atlanır.
 
 ### 4.5 Ambalaj – PDA ekran 400 / ZSD153 *Ambalaj Gönder*
 
@@ -97,11 +97,13 @@ Alıcı plant ile açılır (`P_GDRCP`). Her BİM için iki zincir izlenir ([ZUB
 
 *Mal Girişi* butonu `BAPI_GOODSMVT_CREATE` 101 yapar: depo teslimat planı kalemindeki depo, yoksa `T294-ALICI_DEPO`; ithalat teslimatında gelen teslimat zorunlu ve giriş ona yapılır. Ambalaj girişi `ZUBSD_T311` deposuna (yoksa `9002`). Bu mod `T294` statüsünü yazmaz; 80 listede hesaplanır (R7). `EKPO-WABWE` ve `MKPF-ZZPLKA` standart tablolara doğrudan yazılır (R1).
 
-Fatura, ithalat faturası ve gümrük adımları bu programların dışında yapılır (`ZDT_T002` / `ZDT_T004`, dış ticaret çözümü).
+Fatura, ithalat faturası ve gümrük adımları bu programların dışında yapılır (`ZDT_T002` / `ZDT_T004`, dış ticaret çözümü). Fatura mal çıkışından sonra ayrıca kesilir; faturanın ileride bu programa alınması planlanıyor (kullanıcı bilgisi).
 
 ### 4.7 İrsaliye
 
-ZSD153 *İrsaliyeyi Yazdır*: teslimatın NAST kaydıyla `SD70AV2A` açılır; `TVARVC ZUBSD_P125_ZL30_WERKS`'teki plant'lerde `ZL30`. PDA'daki baskı kodu fiilen çalışmıyor (R2).
+- **Türkiye lokasyonları:** irsaliye GİB e-İrsaliye ile düzenlendiği için sistemden otomatik basılmaz.
+- **Yurtdışı lokasyonları:** irsaliye program içinden basılır. Kodda çalışan yol ZSD153 *İrsaliyeyi Yazdır*: teslimatın NAST kaydıyla `SD70AV2A` açılır; `TVARVC ZUBSD_P125_ZL30_WERKS`'teki plant'lerde `ZL30`.
+- PDA kaydından sonra çağrılan baskı kodu fiilen çalışmıyor (R2). Yurtdışında PDA kaydıyla otomatik baskı bekleniyorsa bu kod düzeltilmeli (T1).
 
 ### 4.8 Geri alma
 
@@ -160,7 +162,7 @@ Aynı plant dalındaki sabitler (`ZD06`, satıcı = plant numarası) kapsam dı�
 | No | Bulgu | Kaynak |
 |----|-------|--------|
 | R1 | `EKPO-WABWE` ve `MKPF-ZZPLKA` standart tablolara doğrudan `UPDATE`. | [P125 B1](objeler/ZUBSD_P125.md#11-bulgular) |
-| R2 | PDA'dan irsaliye basılmıyor: form FM adı hiç doldurulmuyor; ayrıca kullanıcıya özel `BREAK tbasaraner` var. | [FG046 B1](objeler/ZUBSD_FG046.md#11-bulgular-ve-riskler) |
+| R2 | PDA kaydından sonraki irsaliye baskısı çalışmıyor: form FM adı hiç doldurulmuyor; ayrıca kullanıcıya özel `BREAK tbasaraner` var. Türkiye'de e-İrsaliye nedeniyle etkisiz; yurtdışında etkisi T1'e bağlı. | [FG046 B1](objeler/ZUBSD_FG046.md#11-bulgular-ve-riskler) |
 | R3 | PDA kaydı sırasında `ZUBSD_FG046_002` `DEQUEUE_ALL` çağırıyor; BİM kilidi düşebilir. | FG046 B2 |
 | R4 | PDA *Kaydet* / *İptal* sonucu anlamsız `SY-SUBRC` ile değerlendiriliyor; başarı hata gibi görünebilir ya da tersi. | FG046 B3 |
 | R5 | `ZUBSD_T315` kaydı yoksa 311 sessizce atlanıyor; koli başına ayrı commit, karışık palette yarım taşıma kalabilir. | FG046 B4, B5 |
@@ -180,15 +182,18 @@ Aynı plant dalındaki sabitler (`ZD06`, satıcı = plant numarası) kapsam dı�
 
 | No | Konu |
 |----|------|
-| T1 | İrsaliye pratikte nereden basılıyor (ZSD153 butonu mu, NAST otomatik mi)? |
-| T2 | Ekran 800 / 240 sn sınırının amacı (RF oturum zaman aşımı?). |
-| T3 | Farklı plant ama aynı şirket kodunda mal girişi zincirinin (fatura adımı) nasıl işlediği. |
-| T4 | Domain metinleri: `ZUBMM_DM204`, `ZUBSD_DM069/070/071`. |
-| T5 | Diğer bakım view'larının işlem kodları (`V309`, `V311`, `V315`, `V324`, `V327`, `V328`) ve `ZUBSD_T088` bakımı. |
-| T6 | Karışık palet teslimat planı ayrışması uyarı mı olmalı, engel mi (FG046 B7)? |
-| T7 | İptalden sonra etiketlerin sanal depodan geri alınıp alınmadığı. |
+| T1 | Yurtdışı lokasyonlarda irsaliye ZSD153 *İrsaliyeyi Yazdır* ile mi basılıyor, yoksa PDA kaydıyla otomatik mi bekleniyor? İkincisiyse R2 düzeltilmeli. |
+| T2 | Domain metinleri: `ZUBMM_DM204`, `ZUBSD_DM069/070/071`. |
+| T3 | Diğer bakım view'larının işlem kodları (`V309`, `V311`, `V315`, `V324`, `V327`, `V328`) ve `ZUBSD_T088` bakımı. |
+| T4 | Karışık palet teslimat planı ayrışması uyarı mı olmalı, engel mi (FG046 B7)? |
+| T5 | İptalden sonra etiketlerin sanal depodan geri alınıp alınmadığı. |
 
-Teyit edildi (2026-12-10, kullanıcı): `ZSD230` → `SAPLZUBSD_V287`, `ZSD153` → `ZUBSD_P125`, `ZMM246` → `SAPLZUBSD_FG046`; kapsam yalnızca şirketler arası akış.
+Teyit edildi (2026-12-10, kullanıcı):
+
+- `ZSD230` → `SAPLZUBSD_V287`, `ZSD153` → `ZUBSD_P125`, `ZMM246` → `SAPLZUBSD_FG046`; kapsam yalnızca şirketler arası akış.
+- İrsaliye: Türkiye'de GİB e-İrsaliye nedeniyle otomatik basılmıyor; yurtdışında program içinden basılıyor.
+- Ekran 800 / 240 sn: PDA'da güvenlik ve zaman aşımı önlemi.
+- Fatura sonradan kesiliyor; programa alınması planlanıyor.
 
 ### İnceleme durumu
 
