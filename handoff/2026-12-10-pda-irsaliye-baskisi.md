@@ -1,6 +1,6 @@
 # Devir paketi – PDA kaydından sonra irsaliye otomatik basılmıyor (R2)
 
-**İster kimliği:** ister kimliği alınacak (format `SPEC-<numara>`) · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
+**İster kimliği:** ister kimliği alınacak (format `SPEC-<numara>`) · **Geliştirici:** Sufi Yıldız · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
 
 ## 1. İş ihtiyacı
 
@@ -63,11 +63,7 @@ Düzeltme `SAPLZUBSD_FG046` fonksiyon grubunun `LZUBSD_FG046CLI` include'unda ya
 
 Yeni nesne gerekmiyor; mevcut `lcl_helper=>print_documents` düzeltilir. Geliştiricinin yapacağı işler:
 
-1. **Ülke kuralı.** Gönderen plant Türkiye'deyse baskı yapılmaz, mesaj da verilmez.
-   - Ölçüt **doğrulanmadı**, geliştirici ve key user birlikte seçer.
-   - Seçenek a: `T001W-LAND1 = 'TR'`.
-   - Seçenek b: P125'teki `ZL30` örneği gibi yeni bir `TVARVC` plant listesi; adını geliştirici belirler.
-   - Listeyle yönetim, yeni lokasyon açılışında kod değişikliği gerektirmez.
+1. **Ülke kuralı.** Gönderen plant'in ülke kodu `TR` ise (`T001W-LAND1 = 'TR'`) baskı yapılmaz, mesaj da verilmez; diğer tüm ülkelerde basılır. Ölçüt kullanıcı tarafından teyit edildi (10.12.2026). Yeni lokasyonda bakım gerekmez.
 2. **Çıktı tipi seçimi.** Sabit `'7801'` kaldırılır; `ZSD153` ile aynı kural kullanılır: gönderen plant `TVARVC ZUBSD_P125_ZL30_WERKS`'teyse `ZL30`, değilse teslimatın WE partnerli NAST kaydı. İki kanalın aynı irsaliyeyi basması için kural tek yerde tutulmalı; ortak kullanım biçimine geliştirici karar verir.
 3. **Baskı yöntemi.** Bulunan NAST kaydı **seçim ekranı açmadan**, kullanıcının `ZUBPP_T034-RZYZC` yazıcısına spool'lanır. İki yol var:
    - **(a) Standart NAST işleme (önerilen):** form, `TNAPR`'deki çıktı programı ve form tanımından alınır. `ZSD153` ile aynı çıktıyı verir ve NAST işlem kaydı (işlendi / hata) oluşur.
@@ -86,7 +82,7 @@ Transport request'i geliştirici açar; request metnine ister kimliği yazılır
 | No | Kriter |
 |----|--------|
 | K1 | Yurtdışı gönderen plant: PDA *Kaydet* başarılı olunca BİM'in **her teslimatı için bir** irsaliye kullanıcının `ZUBPP_T034` yazıcısında basılır (SP01'de spool, durum "yazdırıldı"). |
-| K2 | Türkiye gönderen plant: PDA *Kaydet*'ten sonra spool oluşmaz, hata mesajı çıkmaz. |
+| K2 | Türkiye gönderen plant (`T001W-LAND1 = 'TR'`): PDA *Kaydet*'ten sonra spool oluşmaz, hata mesajı çıkmaz. |
 | K3 | Gönderen plant `TVARVC ZUBSD_P125_ZL30_WERKS`'teyse `ZL30`, değilse WE partnerli NAST çıktı tipi kullanılır; kod içinde plant numarası sabiti kalmaz. |
 | K4 | Aynı teslimat için PDA'dan ve `ZSD153` *İrsaliyeyi Yazdır*'dan basılan irsaliye aynı form ve içerikte. |
 | K5 | NAST kaydı yoksa ya da kullanıcının yazıcısı tanımlı değilse PDA'da teslimat numaralı anlaşılır mesaj görünür; kayıt, statü ve sonraki ekranlar etkilenmez. |
@@ -112,13 +108,13 @@ Kanıt: SP01 spool listesi, NAST işlem kaydı (VL03N › Çıktı), PDA ekran g
 
 ## 7. Öncelik ve istenen tarih
 
-- **Öncelik:** kullanıcı belirleyecek. Danışman önerisi: **yüksek**; yurtdışı sevkiyatlarda araç irsaliyesiz çıkma riski var, geçici çözüm elle baskı.
-- **İstenen tarih:** kullanıcı belirleyecek.
+- **Geliştirici:** Sufi Yıldız
+- **İstenen tarih:** 14.12.2026
+- **Öncelik:** belirtilmedi. Danışman önerisi: **yüksek**; yurtdışı sevkiyatlarda araç irsaliyesiz çıkma riski var, geçici çözüm elle baskı.
 
 ## 8. Danışmanın üstlendiği kısım
 
 - İster dosyasının yazılması ve onaya sunulması (`spec-writing`), ister kimliğinin bu pakete işlenmesi.
-- Türkiye / yurtdışı ölçütünün key user ile kararlaştırılması (4.1).
 - Çıktı belirlemesinin (NAST koşulları, `TNAPR`) ve `TVARVC ZUBSD_P125_ZL30_WERKS` / gerekirse yeni listenin bakımı.
 - Her PDA kullanıcısı için `ZUBWM_T001` / `ZUBPP_T034` yazıcı tanımının kontrolü.
 - Gerekirse mesaj metni (`sap-message-class`).
