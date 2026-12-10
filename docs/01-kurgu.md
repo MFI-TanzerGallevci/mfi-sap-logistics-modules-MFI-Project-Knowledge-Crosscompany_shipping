@@ -107,7 +107,7 @@ Fatura, ithalat faturası ve gümrük adımları bu programların dışında yap
 
 ### 4.8 Geri alma
 
-Sıra: mal çıkışı ters kaydı (VL09; mal girişi veya ambalaj başlamışsa reddedilir) → indirme (`ZUBSD_P174` ters) → teslimat silme. Teslimat planına dokunulmaz. PDA *İptal* bu sırayı otomatik çalıştırır; ZSD153'te ayrı butonlar. Statüler geriye doğru 60 → 50 → 20 olur.
+Sıra: mal çıkışı ters kaydı (VL09; mal girişi veya ambalaj başlamışsa reddedilir) → indirme (`ZUBSD_P174` ters) → teslimat silme. Teslimat planına dokunulmaz. Sanal depo devredeyse (`ZUBSD_T315` kaydı var) iptalden sonra stok sanal depodan geri alınır (kullanıcı teyidi). PDA *İptal* bu sırayı otomatik çalıştırır; ZSD153'te ayrı butonlar. Statüler geriye doğru 60 → 50 → 20 olur.
 
 ## 5. Statüler
 
@@ -185,7 +185,6 @@ Aynı plant dalındaki sabitler (`ZD06`, satıcı = plant numarası) kapsam dı�
 | T1 | Domain metinleri: `ZUBMM_DM204`, `ZUBSD_DM069/070/071`. |
 | T2 | Diğer bakım view'larının işlem kodları (`V309`, `V311`, `V315`, `V324`, `V327`, `V328`) ve `ZUBSD_T088` bakımı. |
 | T3 | Karışık palet teslimat planı ayrışması uyarı mı olmalı, engel mi (FG046 B7)? |
-| T4 | İptalden sonra etiketlerin sanal depodan geri alınıp alınmadığı. |
 
 Teyit edildi (2026-12-10, kullanıcı):
 
@@ -193,6 +192,7 @@ Teyit edildi (2026-12-10, kullanıcı):
 - İrsaliye: Türkiye'de GİB e-İrsaliye nedeniyle otomatik basılmıyor; yurtdışında hem PDA kaydından sonra otomatik hem ZSD153 butonuyla basılmalı (PDA tarafı R2 nedeniyle çalışmıyor).
 - Ekran 800 / 240 sn: PDA'da güvenlik ve zaman aşımı önlemi.
 - Fatura sonradan kesiliyor; programa alınması planlanıyor.
+- İptal: sanal depo devredeyse stok iptalden sonra sanal depodan geri alınıyor.
 
 ### İnceleme durumu
 

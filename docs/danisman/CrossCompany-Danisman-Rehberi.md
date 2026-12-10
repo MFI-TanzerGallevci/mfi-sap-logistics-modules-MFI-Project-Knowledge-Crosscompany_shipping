@@ -106,7 +106,7 @@ Alıcı plant ile açılır. Liste BİM bazında iki zinciri gösterir:
 | TP Bloke | – | Gönderen plant'in teslimat planı kalemlerinde `LOEKZ = S` aç / kapa (`BAPI_SAG_CHANGE`) | – |
 | Bloke Et/Kaldır (alt liste) | – | Seçili etiketlerin `BLKAJ` değerini tersine çevirir | – |
 
-PDA *İptal* ters kayıt → indirme → teslimat silme sırasını otomatik çalıştırır (`f_remote_call_rf_cancel`).
+PDA *İptal* ters kayıt → indirme → teslimat silme sırasını otomatik çalıştırır (`f_remote_call_rf_cancel`). Sanal depo devredeyse (`ZUBSD_T315`) stok iptalden sonra sanal depodan geri alınır.
 
 **İrsaliye:** Türkiye lokasyonlarında GİB e-İrsaliye kullanıldığı için sistemden otomatik basılmaz. Yurtdışı lokasyonlarda iki yoldan basılmalıdır: PDA *Kaydet*'ten sonra otomatik ve *İrsaliyeyi Yazdır* ile. PDA'daki otomatik baskı şu an çalışmıyor (R2); geçici olarak buton kullanılır.
 

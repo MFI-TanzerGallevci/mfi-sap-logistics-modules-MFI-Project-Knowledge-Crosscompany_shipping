@@ -106,7 +106,7 @@ Opened with the receiving plant. The list shows two chains per BİM:
 | TP Bloke (Block Scheduling Agreement) | – | Toggle `LOEKZ = S` on the sending plant's scheduling agreement items (`BAPI_SAG_CHANGE`) | – |
 | Bloke Et/Kaldır (Block/Unblock) (sub-list) | – | Inverts the `BLKAJ` value of the selected labels | – |
 
-PDA *İptal* (Cancel) runs the sequence reversal → unloading → delivery deletion automatically (`f_remote_call_rf_cancel`).
+PDA *İptal* (Cancel) runs the sequence reversal → unloading → delivery deletion automatically (`f_remote_call_rf_cancel`). If the virtual storage location is active (`ZUBSD_T315`), the stock is taken back from it after cancellation.
 
 **Delivery note:** Turkish locations use the GİB e-Waybill (e-İrsaliye), so the delivery note is not printed from the system. Locations abroad must print it both ways: automatically after the PDA *Kaydet* and with *İrsaliyeyi Yazdır*. The automatic PDA printing does not work at present (R2); the button is the workaround.
 

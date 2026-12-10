@@ -97,7 +97,7 @@ After scanning all labels, press **Kaydet**. The system then, in order:
 
 ### 4.5 Cancelling
 
-Once the delivery is created, the **İptal** (Cancel) button appears. İptal reverses the goods issue, removes the picking and deletes the delivery. It cannot be cancelled if the goods receipt has been posted on the receiving side or the packaging has been sent.
+Once the delivery is created, the **İptal** (Cancel) button appears. İptal reverses the goods issue, removes the picking and deletes the delivery. If your location uses a virtual storage location, the stock is taken back from it. It cannot be cancelled if the goods receipt has been posted on the receiving side or the packaging has been sent.
 
 ## 5. Shipping supervisor – Shipment order cockpit (`ZSD153`)
 

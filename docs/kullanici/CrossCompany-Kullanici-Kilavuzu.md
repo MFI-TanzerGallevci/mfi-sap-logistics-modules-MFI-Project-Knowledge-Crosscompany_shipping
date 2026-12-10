@@ -97,7 +97,7 @@ Tüm etiketleri okuttuktan sonra **Kaydet**'e basın. Sistem sırasıyla:
 
 ### 4.5 İptal
 
-Teslimat yaratıldıktan sonra **İptal** butonu görünür. İptal; mal çıkışını geri alır, çekmeyi kaldırır ve teslimatı siler. Alıcı tarafta mal girişi yapılmışsa ya da ambalaj gönderilmişse iptal edilemez.
+Teslimat yaratıldıktan sonra **İptal** butonu görünür. İptal; mal çıkışını geri alır, çekmeyi kaldırır ve teslimatı siler. Lokasyonunuzda sanal depo kullanılıyorsa stok sanal depodan geri alınır. Alıcı tarafta mal girişi yapılmışsa ya da ambalaj gönderilmişse iptal edilemez.
 
 ## 5. Sevkiyat sorumlusu – Sevk emri kokpiti (`ZSD153`)
 
