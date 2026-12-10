@@ -184,7 +184,6 @@ Aynı plant dalındaki sabitler (`ZD06`, satıcı = plant numarası) kapsam dı�
 |----|------|
 | T1 | Domain metinleri: `ZUBMM_DM204`, `ZUBSD_DM069/070/071`. |
 | T2 | Diğer bakım view'larının işlem kodları (`V309`, `V311`, `V315`, `V324`, `V327`, `V328`) ve `ZUBSD_T088` bakımı. |
-| T3 | Karışık palet teslimat planı ayrışması uyarı mı olmalı, engel mi (FG046 B7)? |
 
 Teyit edildi (2026-12-10, kullanıcı):
 
@@ -193,6 +192,7 @@ Teyit edildi (2026-12-10, kullanıcı):
 - Ekran 800 / 240 sn: PDA'da güvenlik ve zaman aşımı önlemi.
 - Fatura sonradan kesiliyor; programa alınması planlanıyor.
 - İptal: sanal depo devredeyse stok iptalden sonra sanal depodan geri alınıyor.
+- Karışık palet teslimat planı ayrışması okutmayı engellemeli; koddaki davranış doğru, "sadece uyarı" yorumu yanıltıcı.
 
 ### İnceleme durumu
 

@@ -66,7 +66,7 @@ Ekran 100 PBO'su (`STATUS_0100`): BIM No doluysa etiket alanı yalnızca SAS (`T
 | 11 | Etiket blokajlı değil (bu BIM'de değilse) | `034` |
 | 12 | `ZUBWM_CL011->SET_LABEL_CURRENT` (etiketin güncel durumu) | Sınıfın mesajı |
 | 13 | FIFO (yeni eklemede, `ZUBSD_T327-CHECK_FIFO` işaretliyse) | `ZUBWM 009` (WM depo no yok), `ZUBWM 127` (FIFO ihlali), `059` |
-| 14 | Karışık palette teslimat planı ayrışması (`ZUBSD_CL043=>CHECK_PALLET_SA_DIFF`) | Sınıfın mesajı (muhtemelen `066`, **teyit edilecek**) |
+| 14 | Karışık palette teslimat planı ayrışması (`ZUBSD_CL043=>CHECK_PALLET_SA_DIFF`) | Sınıfın mesajı (muhtemelen `066`); okutmayı engeller (teyitli) |
 
 Kontroller palet ise koli etiketlerinin malzeme + parti toplamı üzerinden yapılır (karışık palet desteği).
 
@@ -150,7 +150,7 @@ Lokasyon bazlı davranış bakım tablolarıyla yönetiliyor: `ZUBSD_T315` (sana
 | B4 | Etiket ekleme / çıkarmada koli başına ayrı 311 ve ayrı commit. Ortadaki bir koli hata verirse öncekiler geri alınmaz, `T293` yazılmaz. | Karışık palette stok kısmen sanal depoda kalabilir. |
 | B5 | `ZUBSD_T315` kaydı yoksa 311 sessizce atlanıyor (hata `046` yorum satırında, 1999–2003). | Stok gönderen depoda kalır, etiket yine BIM'e eklenir. |
 | B6 | `CHECK_COMPLETED_BIMS`'te `READ TABLE lt_delivery` sonucu kontrol edilmiyor ve `LS_DELIVERY` temizlenmiyor (1724–1727). | Silinmiş teslimatlı BIM, önceki satırın `WBSTK = C` değeriyle kapalı sayılabilir. |
-| B7 | Karışık palet SA kontrolü yorumda "sadece uyarı" denmiş, kod `R_RETURN` doldurup dönüyor (813–833). | Okutma fiilen engelleniyor. İstenen davranış **teyit edilecek**. |
+| B7 | Karışık palet SA kontrolü yorumda "sadece uyarı" denmiş, kod `R_RETURN` doldurup dönüyor (813–833). | Okutma fiilen engelleniyor. Kullanıcı teyidi (2026-12-10): engel olması doğru; yanıltıcı olan yalnızca yorum. |
 | B8 | Kontrol 10 (`037`) yalnızca silinmemiş teslimat planını arıyor; açık miktar şartı (`MENGE > WEMNG`) yorum satırında. | Açık miktarı kalmamış plan da geçerli sayılır. |
 | B9 | WM FIFO kontrolü aynı partideki quant'ları karşılaştırıyor (`CHARG = etiketin partisi`, 179–185). | Partiler arası FIFO WM depoda kontrol edilmiyor (**teyit edilecek**). |
 | B10 | `CHECK_BIM` mesaj `006`'da parametreler ters: metin "teslimat &2 / BIM &1", kod v1 = teslimat, v2 = BIM (2066–2070). | Mesajda değerler yer değiştirmiş görünür. |
