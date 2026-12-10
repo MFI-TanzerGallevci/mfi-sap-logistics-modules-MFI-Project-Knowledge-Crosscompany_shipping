@@ -1,6 +1,6 @@
 # Şirketler arası sevkiyat tabloları ve bakımları
 
-> Durum: **Taslak**. Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Paket `ZUBSD`. Alan yapıları SE11 tanımından; kullanım [ZUBSD_P125](ZUBSD_P125.md) ve [ZUBSD_FG046](ZUBSD_FG046.md) kodundan. Bakım view'larının işlem kodları teyit edilecek.
+> Durum: **Tamamlandı** (10.12.2026). Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Paket `ZUBSD`. Alan yapıları SE11 tanımından; kullanım [ZUBSD_P125](ZUBSD_P125.md) ve [ZUBSD_FG046](ZUBSD_FG046.md) kodundan. Bakım view'larının işlem kodları teyit edilecek.
 
 ## 1. Özet
 

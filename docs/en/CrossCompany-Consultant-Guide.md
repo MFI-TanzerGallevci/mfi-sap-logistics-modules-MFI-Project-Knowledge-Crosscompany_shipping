@@ -1,6 +1,6 @@
 # Cross-Company Shipping – Module Consultant Guide
 
-**Scope:** Shipment orders between different production plants (sending plant → receiving plant) · **Source system:** `UED` · **Version:** 10.12.2026, draft
+**Scope:** Shipment orders between different production plants (sending plant → receiving plant) · **Source system:** `UED` · **Version:** 10.12.2026, final
 
 > This guide is for SAP SD / MM module consultants. It describes the end-to-end process, the program and transaction behind each step, the maintenance tables, rollout to a new location and troubleshooting. For code-level detail see the technical documents in the repository (`docs/objeler/`, in Turkish).
 

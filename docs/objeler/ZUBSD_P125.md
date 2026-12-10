@@ -1,6 +1,6 @@
 # ZUBSD_P125 – Sevk Emri Yaratma Kokpiti (ZSD153)
 
-> Durum: **Taslak**. Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Tam okunanlar: ana program, `_001`, `_002`, `_003`, `_CLD`, `_CLD01`, `_CLI01`, `_004` (6.120 satır; yorum satırına alınmış eski `create_goods_mvm` ile çağrılmayan private `prep_*` / `rollback_*` metotları taranarak), `ZUBSD_P125_UPDATE`, `ZUBSD_CL045`, `ZUBSD_FG046_001`…`_005`, `ZUBSD_FG046` içindeki çağıran satırlar (`LZUBSD_FG046CLI` 1180–1260), tablolar `ZUBSD_T293/T294/T287/T311/T324/T327`. Taranarak okunanlar: `ZUBSD_P174` başlık açıklaması. Okunmayanlar: `ZUBSD_CL043`, `ZUBSD_CL044`, `ZUBWM_CL005`, `ZUBWM_CL011`, CDS `ZI_UBSD_CDS_024/029/032_OPT`, `ZI_UBSD_LABELPARTS`. Satır numaraları ilgili include'a göredir.
+> Durum: **Tamamlandı** (10.12.2026). Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Tam okunanlar: ana program, `_001`, `_002`, `_003`, `_CLD`, `_CLD01`, `_CLI01`, `_004` (6.120 satır; yorum satırına alınmış eski `create_goods_mvm` ile çağrılmayan private `prep_*` / `rollback_*` metotları taranarak), `ZUBSD_P125_UPDATE`, `ZUBSD_CL045`, `ZUBSD_FG046_001`…`_005`, `ZUBSD_FG046` içindeki çağıran satırlar (`LZUBSD_FG046CLI` 1180–1260), tablolar `ZUBSD_T293/T294/T287/T311/T324/T327`. Taranarak okunanlar: `ZUBSD_P174` başlık açıklaması. Okunmayanlar: `ZUBSD_CL043`, `ZUBSD_CL044`, `ZUBWM_CL005`, `ZUBWM_CL011`, CDS `ZI_UBSD_CDS_024/029/032_OPT`, `ZI_UBSD_LABELPARTS`. Satır numaraları ilgili include'a göredir.
 
 ## 1. Özet
 

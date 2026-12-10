@@ -24,7 +24,7 @@ Ekran görüntüleri `docs/img/` altında, kaynak sunumdan slayt numarasıyla (`
 | [ZUBSD_FG046.md](docs/objeler/ZUBSD_FG046.md) | Sevk emri RF ekranları (`SAPLZUBSD_FG046`) | `ZMM246` |
 | [TABLOLAR.md](docs/objeler/TABLOLAR.md) | Sevk emri tabloları ve bakımları | `ZSD230` |
 
-Kaynak sistem: `UED`. Dokümanlar taslak durumundadır; objeler incelendikçe güncellenir.
+Kaynak sistem: `UED`. Dokümanlar 10.12.2026 itibarıyla tamamlandı. Açık konular: kurgudaki teyit listesi (T1–T2: domain metinleri, bakım view'larının işlem kodları) ve riskler (R1–R14); PDA'dan yurtdışı irsaliye baskısı teyitli hatadır (R2), kod düzeltmesi gerekir.
 
 ## PDF'leri yeniden üretmek
 

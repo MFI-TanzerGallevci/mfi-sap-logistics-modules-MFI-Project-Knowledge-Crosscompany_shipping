@@ -1,6 +1,6 @@
 # Şirketler Arası Sevkiyat – Modül Danışmanı Rehberi
 
-**Kapsam:** Farklı üretim yerleri arası sevk emri (gönderen plant → alıcı plant) · **Kaynak sistem:** `UED` · **Sürüm:** 10.12.2026, taslak
+**Kapsam:** Farklı üretim yerleri arası sevk emri (gönderen plant → alıcı plant) · **Kaynak sistem:** `UED` · **Sürüm:** 10.12.2026, tamamlandı
 
 > Bu rehber SAP SD / MM modül danışmanları içindir. Sürecin uçtan uca işleyişini, her adımda çalışan programı ve işlem kodunu, bakım tablolarını, yeni lokasyonda devreye almayı ve sorun giderme yollarını anlatır. Kod düzeyindeki ayrıntılar için repodaki teknik dokümanlara (`docs/objeler/`) bakın.
 

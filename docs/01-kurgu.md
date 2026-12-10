@@ -1,6 +1,6 @@
 # Şirketler Arası Sevkiyat – Kurgu
 
-> Durum: **Taslak**. Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Süreç adımları ve kurallar koddan çıkarıldı; kaynak sunum yok. İşlem kodu – program eşlemesi ve kapsam kullanıcıyla teyit edildi. Teyit edilecek noktalar en altta.
+> Durum: **Tamamlandı** (10.12.2026). Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Süreç adımları ve kurallar koddan çıkarıldı; kaynak sunum yok. İşlem kodu – program eşlemesi ve kapsam kullanıcıyla teyit edildi. Teyit edilecek noktalar en altta.
 
 ## 1. Kapsam
 

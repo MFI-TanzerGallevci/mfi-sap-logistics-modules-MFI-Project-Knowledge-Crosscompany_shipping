@@ -1,6 +1,6 @@
 # Şirketler Arası Sevkiyat – Kullanım Kılavuzu
 
-**Süreç:** Üretim yerleri arası sevk emri ile sevkiyat ve mal kabul · **Sürüm:** 10.12.2026, taslak
+**Süreç:** Üretim yerleri arası sevk emri ile sevkiyat ve mal kabul · **Sürüm:** 10.12.2026, tamamlandı
 
 > Bu kılavuz şirketler arası sevkiyat sürecinde sahada ve ofiste çalışan kullanıcılar içindir. 1–3. bölümleri herkes okusun; sonra kendi rolünüzün bölümüne geçin.
 

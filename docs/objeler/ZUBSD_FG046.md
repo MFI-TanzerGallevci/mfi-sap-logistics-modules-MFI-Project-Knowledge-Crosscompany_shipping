@@ -1,6 +1,6 @@
 # ZUBSD_FG046 – Sevk emri yaratma RF ekranları (PDA)
 
-> Durum: **Taslak**. Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Tam okunanlar: `LZUBSD_FG046TOP`, `CLD`, `PBO`, `PAI`, `FRM`, beş FM, metin havuzu ve ana include `LZUBSD_FG046CLI` (2.101 satır; yorum satırına alınmış eski `CHECK_SCANNIG`, `UPDATE_ITEMS`, `CHECK_COMPLETED_BIMS` sürümleri yalnızca tarandı). Ayrıca `ZUBSD_P125_003` (RF formları) ve `ZUBSD_CL044` tam, `ZUBSD_P125_004` yalnızca FG046 çağrı noktaları okundu. Dynpro yerleşimleri, GUI status `GUI100` ADT'de okunamadı; `ZMM246` → `SAPLZUBSD_FG046` eşlemesi kullanıcı tarafından teyit edildi. Satır numaraları `LZUBSD_FG046CLI` içindir.
+> Durum: **Tamamlandı** (10.12.2026). Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Tam okunanlar: `LZUBSD_FG046TOP`, `CLD`, `PBO`, `PAI`, `FRM`, beş FM, metin havuzu ve ana include `LZUBSD_FG046CLI` (2.101 satır; yorum satırına alınmış eski `CHECK_SCANNIG`, `UPDATE_ITEMS`, `CHECK_COMPLETED_BIMS` sürümleri yalnızca tarandı). Ayrıca `ZUBSD_P125_003` (RF formları) ve `ZUBSD_CL044` tam, `ZUBSD_P125_004` yalnızca FG046 çağrı noktaları okundu. Dynpro yerleşimleri, GUI status `GUI100` ADT'de okunamadı; `ZMM246` → `SAPLZUBSD_FG046` eşlemesi kullanıcı tarafından teyit edildi. Satır numaraları `LZUBSD_FG046CLI` içindir.
 
 ## 1. Özet
 

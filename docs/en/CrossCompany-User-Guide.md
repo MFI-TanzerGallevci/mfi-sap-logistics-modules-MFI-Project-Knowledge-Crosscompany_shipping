@@ -1,6 +1,6 @@
 # Cross-Company Shipping – User Guide
 
-**Process:** Shipment and goods receipt between plants with a shipment order · **Version:** 10.12.2026, draft
+**Process:** Shipment and goods receipt between plants with a shipment order · **Version:** 10.12.2026, final
 
 > This guide is for users who work in the cross-company shipping process on the shop floor and in the office. Everyone should read sections 1–3; then go to the section for your role.
 
