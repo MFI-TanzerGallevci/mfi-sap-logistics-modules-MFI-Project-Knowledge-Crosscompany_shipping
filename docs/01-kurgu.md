@@ -162,7 +162,7 @@ Aynı plant dalındaki sabitler (`ZD06`, satıcı = plant numarası) kapsam dı�
 | No | Bulgu | Kaynak |
 |----|-------|--------|
 | R1 | `EKPO-WABWE` ve `MKPF-ZZPLKA` standart tablolara doğrudan `UPDATE`. | [P125 B1](objeler/ZUBSD_P125.md#11-bulgular) |
-| R2 | **Hata (teyitli):** Yurtdışında PDA *Kaydet*'ten sonra irsaliye otomatik basılmalı, ama baskı kodu çalışmıyor: form FM adı hiç doldurulmuyor, `PRINT_FORM`'a teslimat yerine `I_EBELN` geçiliyor; ayrıca kullanıcıya özel `BREAK tbasaraner` var. Geçici çözüm ZSD153 *İrsaliyeyi Yazdır*. Türkiye'de e-İrsaliye nedeniyle etkisiz. Geliştirici devir paketi: [handoff](../handoff/2026-12-10-pda-irsaliye-baskisi.md). | [FG046 B1](objeler/ZUBSD_FG046.md#11-bulgular-ve-riskler) |
+| R2 | **Hata (teyitli):** Yurtdışında PDA *Kaydet*'ten sonra irsaliye otomatik basılmalı, ama baskı kodu çalışmıyor: form FM adı hiç doldurulmuyor, `PRINT_FORM`'a teslimat yerine `I_EBELN` geçiliyor; ayrıca kullanıcıya özel `BREAK tbasaraner` var. Geçici çözüm ZSD153 *İrsaliyeyi Yazdır*. Türkiye'de e-İrsaliye nedeniyle etkisiz. İster `SPEC-4`, geliştirici devir paketi: [handoff](../handoff/2026-12-10-pda-irsaliye-baskisi.md). | [FG046 B1](objeler/ZUBSD_FG046.md#11-bulgular-ve-riskler) |
 | R3 | PDA kaydı sırasında `ZUBSD_FG046_002` `DEQUEUE_ALL` çağırıyor; BİM kilidi düşebilir. | FG046 B2 |
 | R4 | PDA *Kaydet* / *İptal* sonucu anlamsız `SY-SUBRC` ile değerlendiriliyor; başarı hata gibi görünebilir ya da tersi. | FG046 B3 |
 | R5 | `ZUBSD_T315` kaydı yoksa 311 sessizce atlanıyor; koli başına ayrı commit, karışık palette yarım taşıma kalabilir. | FG046 B4, B5 |

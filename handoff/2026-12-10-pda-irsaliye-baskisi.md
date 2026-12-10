@@ -1,6 +1,6 @@
 # Devir paketi – PDA kaydından sonra irsaliye otomatik basılmıyor (R2)
 
-**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Talep eden:** Sufi Yıldız · **Danışman:** sozdogan · **Geliştirici:** atanacak · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
+**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Talep eden:** Sufi Yıldız · **Danışman:** sozdogan · **Geliştirici:** atanacak · **İstenen tarih:** 14.12.2026 · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
 
 ## 1. İş ihtiyacı
 
@@ -116,7 +116,7 @@ Kanıt: SP01 spool listesi, NAST işlem kaydı (VL03N › Çıktı), PDA ekran g
 ## 8. Danışmanın üstlendiği kısım
 
 - İster `SPEC-4` yazıldı; onaya sunulması ve onay bilgisinin işlenmesi.
-- Çıktı belirlemesinin (NAST koşulları, `TNAPR`) ve `TVARVC ZUBSD_P125_ZL30_WERKS` / gerekirse yeni listenin bakımı.
+- Çıktı belirlemesinin (NAST koşulları, `TNAPR`) ve `TVARVC ZUBSD_P125_ZL30_WERKS` bakımı.
 - Her PDA kullanıcısı için `ZUBWM_T001` / `ZUBPP_T034` yazıcı tanımının kontrolü.
 - Gerekirse mesaj metni (`sap-message-class`).
 - S1–S7 testleri ve kanıt dosyası (`test-scenario`).
