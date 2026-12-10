@@ -187,4 +187,4 @@ Seçim ekranı olmayan tek seferlik düzeltme programı: `T294-EBELN` ve `VBELN`
 - `ZUBSD_DM070/071/069`, `ZUBMM_DM204` domain metinleri.
 - `ZUBSD_CL044` ambalaj statü sabitleri (ambalaj gönderimi [ZUBSD_FG046 7. bölüm](ZUBSD_FG046.md#7-ambalaj-süreci-ekran-400)'de).
 
-Kullanıcı bilgisi (2026-12-10): fatura mal çıkışından sonra bu programın dışında kesiliyor, ileride programa alınması planlanıyor. İrsaliye Türkiye'de e-İrsaliye (GİB) nedeniyle otomatik basılmıyor; yurtdışında program içinden basılıyor.
+Kullanıcı bilgisi (2026-12-10): fatura mal çıkışından sonra bu programın dışında kesiliyor, ileride programa alınması planlanıyor. İrsaliye Türkiye'de e-İrsaliye (GİB) nedeniyle otomatik basılmıyor; yurtdışında hem PDA kaydından sonra otomatik hem ZSD153 *İrsaliyeyi Yazdır* ile basılmalı; PDA tarafı çalışmıyor ([ZUBSD_FG046 B1](ZUBSD_FG046.md#11-bulgular-ve-riskler)).

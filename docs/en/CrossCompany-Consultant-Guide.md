@@ -108,7 +108,7 @@ Opened with the receiving plant. The list shows two chains per BİM:
 
 PDA *İptal* (Cancel) runs the sequence reversal → unloading → delivery deletion automatically (`f_remote_call_rf_cancel`).
 
-**Delivery note:** Turkish locations use the GİB e-Waybill (e-İrsaliye), so the delivery note is not printed from the system. Locations abroad print it from within the program (*İrsaliyeyi Yazdır*). The printing code called after a PDA save does not work (R2).
+**Delivery note:** Turkish locations use the GİB e-Waybill (e-İrsaliye), so the delivery note is not printed from the system. Locations abroad must print it both ways: automatically after the PDA *Kaydet* and with *İrsaliyeyi Yazdır*. The automatic PDA printing does not work at present (R2); the button is the workaround.
 
 ## 5. Statuses
 
@@ -212,13 +212,14 @@ Unless stated otherwise, messages are from class `ZUBSD153_001`.
 | Reversal rejected | `028`, `041` | Goods receipt already posted / packaging process started |
 | Delivery not deleted | `018` | Run *İndirme* first |
 | Delivery note does not open | `069` | No `NAST` record with WE partner on the delivery |
+| No delivery note after PDA save abroad | – | Known defect (R2); print with ZSD153 *İrsaliyeyi Yazdır* |
 
 ## 11. Known risks
 
 | # | Finding |
 |---|---------|
 | R1 | `EKPO-WABWE` and `MKPF-ZZPLKA` are written with a direct `UPDATE`. |
-| R2 | The delivery note printing after a PDA save does not work (form FM name empty); the code contains `BREAK tbasaraner`. No effect in Turkey because of e-Waybill. |
+| R2 | **Defect:** abroad, the delivery note must print after the PDA *Kaydet* but does not (form FM name empty, wrong document number passed); the code contains `BREAK tbasaraner`. Code fix required; workaround *İrsaliyeyi Yazdır*. |
 | R3 | `DEQUEUE_ALL` in the PDA save may release the BİM lock. |
 | R4 | The PDA *Kaydet* / *İptal* result may be evaluated incorrectly. |
 | R5 | Without `ZUBSD_T315`, 311 is silently skipped; separate commit per box. |

@@ -108,7 +108,7 @@ Alıcı plant ile açılır. Liste BİM bazında iki zinciri gösterir:
 
 PDA *İptal* ters kayıt → indirme → teslimat silme sırasını otomatik çalıştırır (`f_remote_call_rf_cancel`).
 
-**İrsaliye:** Türkiye lokasyonlarında GİB e-İrsaliye kullanıldığı için sistemden otomatik basılmaz. Yurtdışı lokasyonlarda program içinden (*İrsaliyeyi Yazdır*) basılır. PDA kaydından sonra çağrılan baskı kodu çalışmıyor (R2).
+**İrsaliye:** Türkiye lokasyonlarında GİB e-İrsaliye kullanıldığı için sistemden otomatik basılmaz. Yurtdışı lokasyonlarda iki yoldan basılmalıdır: PDA *Kaydet*'ten sonra otomatik ve *İrsaliyeyi Yazdır* ile. PDA'daki otomatik baskı şu an çalışmıyor (R2); geçici olarak buton kullanılır.
 
 ## 5. Statüler
 
@@ -212,13 +212,14 @@ Mesajlar aksi belirtilmedikçe `ZUBSD153_001` sınıfındandır.
 | Ters kayıt reddediliyor | `028`, `041` | Mal girişi yapılmış / ambalaj süreci başlamış |
 | Teslimat silinmiyor | `018` | Önce *İndirme* |
 | İrsaliye açılmıyor | `069` | Teslimatta WE partnerli `NAST` kaydı yok |
+| Yurtdışında PDA kaydından sonra irsaliye çıkmıyor | – | Bilinen hata (R2); ZSD153 *İrsaliyeyi Yazdır* ile basın |
 
 ## 11. Bilinen riskler
 
 | # | Bulgu |
 |---|-------|
 | R1 | `EKPO-WABWE` ve `MKPF-ZZPLKA` doğrudan `UPDATE` ile yazılıyor. |
-| R2 | PDA kaydından sonraki irsaliye baskısı çalışmıyor (form FM adı boş); kodda `BREAK tbasaraner` var. Türkiye'de e-İrsaliye nedeniyle etkisiz. |
+| R2 | **Hata:** Yurtdışında PDA *Kaydet*'ten sonra irsaliye basılmalı ama basılmıyor (form FM adı boş, yanlış belge numarası); kodda `BREAK tbasaraner` var. Kod düzeltmesi gerekli; geçici çözüm *İrsaliyeyi Yazdır*. |
 | R3 | PDA kaydında `DEQUEUE_ALL` BİM kilidini düşürebilir. |
 | R4 | PDA *Kaydet* / *İptal* sonucu yanlış değerlendirilebilir. |
 | R5 | `ZUBSD_T315` yoksa 311 sessizce atlanıyor; koli başına ayrı commit. |

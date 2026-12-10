@@ -144,7 +144,7 @@ Lokasyon bazlı davranış bakım tablolarıyla yönetiliyor: `ZUBSD_T315` (sana
 
 | # | Bulgu | Etki |
 |---|-------|------|
-| B1 | `PRINT_DOCUMENTS` içinde `LV_FM_NAME` hiç doldurulmuyor; `IF lv_fm_name IS NOT INITIAL` (1343) hep yanlış. Ayrıca `PRINT_FORM`'a teslimat yerine `I_EBELN` geçiliyor (1397) ve `ZI02` dalında `BREAK tbasaraner` (1551) var. | PDA'dan irsaliye çıktısı fiilen basılmıyor. Türkiye'de e-İrsaliye (GİB) kullanıldığı için etkisiz; yurtdışında irsaliye ZSD153'ten basılıyor (kullanıcı bilgisi, kurgu 4.7). |
+| B1 | `PRINT_DOCUMENTS` içinde `LV_FM_NAME` hiç doldurulmuyor; `IF lv_fm_name IS NOT INITIAL` (1343) hep yanlış. Ayrıca `PRINT_FORM`'a teslimat yerine `I_EBELN` geçiliyor (1397) ve `ZI02` dalında `BREAK tbasaraner` (1551) var. | PDA'dan irsaliye çıktısı fiilen basılmıyor. Kullanıcı teyidi (2026-12-10): yurtdışında PDA kaydından sonra basılması gerekiyor → **hata, kod düzeltmesi gerekli**. Türkiye'de e-İrsaliye (GİB) nedeniyle etkisiz. |
 | B2 | `ZUBSD_FG046_002` VL02N'den sonra `DEQUEUE_ALL` çağırıyor. P125 bunu RF kaydı sırasında çağırdığı için FG046'nın BIM kilidi (`EZUBSD_T294`) de düşer; `MV_KYTNO_LOCK` dolu kalır. | Kayıttan sonra aynı BIM başka PDA'dan açılabilir (**teyit edilecek**). |
 | B3 | `SAVE_101` / `CANCEL_101` `PERFORM … IN PROGRAM` sonrasında `SY-SUBRC`'ye bakıyor (1207, 1225); bu değer formun son komutuna bağlı. | Başarılı kayıt `025` / `026` ile hatalı görünebilir ya da tersi. |
 | B4 | Etiket ekleme / çıkarmada koli başına ayrı 311 ve ayrı commit. Ortadaki bir koli hata verirse öncekiler geri alınmaz, `T293` yazılmaz. | Karışık palette stok kısmen sanal depoda kalabilir. |

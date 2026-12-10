@@ -93,7 +93,7 @@ Tüm etiketleri okuttuktan sonra **Kaydet**'e basın. Sistem sırasıyla:
 **Dikkat:**
 
 - Kayıt hata verirse mesajı not edin ve sevkiyat sorumlusuna BİM No ile bildirin. Bazen işlem başarılı olduğu halde hata mesajı görünebilir; durumu kokpitte kontrol ettirin.
-- PDA'dan irsaliye basılmaz. Türkiye lokasyonlarında irsaliye e-İrsaliye (GİB) ile düzenlenir; yurtdışı lokasyonlarda sevkiyat sorumlusu kokpitten basar.
+- Türkiye lokasyonlarında irsaliye e-İrsaliye (GİB) ile düzenlenir, basılmaz. Yurtdışı lokasyonlarda irsaliyenin kayıttan sonra PDA'dan otomatik basılması gerekir; bu şu an çalışmıyor, sevkiyat sorumlusu irsaliyeyi kokpitten basar.
 
 ### 4.5 İptal
 
@@ -176,7 +176,7 @@ BİM No'yu sevkiyat sorumlusuna verin. Kokpitte statüye bakılır ve **Aktar** 
 Bu gönderen / alıcı için rota bakımı yok. **Yeni** ile elle girin ve key user'a bakımı bildirin.
 
 **İrsaliye çıkmadı.**
-PDA irsaliye basmaz. Türkiye'de irsaliye e-İrsaliye ile düzenlenir, kağıt basılmaz. Yurtdışında kokpitte **İrsaliyeyi Yazdır** kullanın.
+Türkiye'de irsaliye e-İrsaliye ile düzenlenir, kağıt basılmaz. Yurtdışında PDA'nın otomatik baskısı şu an çalışmıyor (bilinen hata); kokpitte **İrsaliyeyi Yazdır** kullanın.
 
 **Ambalaj ekranı gelmedi.**
 Teslimatta ambalaj malzemesi yoksa ekran gelmez. Varsa ve gelmediyse kokpitte **Ambalaj Gönder** ile yapın.

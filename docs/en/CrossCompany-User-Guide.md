@@ -93,7 +93,7 @@ After scanning all labels, press **Kaydet**. The system then, in order:
 **Watch out:**
 
 - If saving gives an error, note the message and report it to the shipping supervisor with the BİM No. Sometimes an error message appears even though the process succeeded; have the status checked in the cockpit.
-- The delivery note is not printed from the handheld. In Turkish locations the delivery note is issued as an e-Waybill (GİB); in locations abroad the shipping supervisor prints it from the cockpit.
+- In Turkish locations the delivery note is issued as an e-Waybill (GİB) and is not printed. In locations abroad the delivery note should print automatically from the handheld after saving; this does not work at present, so the shipping supervisor prints it from the cockpit.
 
 ### 4.5 Cancelling
 
@@ -176,7 +176,7 @@ Give the BİM No to the shipping supervisor. The status is checked in the cockpi
 There is no route maintenance for this sender / receiver. Enter it manually with **Yeni** and tell the key user about the missing maintenance.
 
 **No delivery note was printed.**
-The handheld does not print delivery notes. In Turkey the delivery note is an e-Waybill and is not printed on paper. Abroad, use **İrsaliyeyi Yazdır** in the cockpit.
+In Turkey the delivery note is an e-Waybill and is not printed on paper. Abroad, the handheld's automatic printing does not work at present (known defect); use **İrsaliyeyi Yazdır** in the cockpit.
 
 **The packaging screen did not appear.**
 If the delivery has no packaging material, the screen does not appear. If it has and the screen did not appear, do it in the cockpit with **Ambalaj Gönder**.
