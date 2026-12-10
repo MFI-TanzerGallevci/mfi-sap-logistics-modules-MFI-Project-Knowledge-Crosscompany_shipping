@@ -1,6 +1,6 @@
 # Devir paketi – PDA kaydından sonra irsaliye otomatik basılmıyor (R2)
 
-**İster kimliği:** ister kimliği alınacak (format `SPEC-<numara>`) · **Geliştirici:** Sufi Yıldız · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
+**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Talep eden:** Sufi Yıldız · **Danışman:** sozdogan · **Geliştirici:** atanacak · **İstenen tarih:** 14.12.2026 · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
 
 ## 1. İş ihtiyacı
 
@@ -75,7 +75,7 @@ Yeni nesne gerekmiyor; mevcut `lcl_helper=>print_documents` düzeltilir. Gelişt
    - Mevcut mesaj sınıfı `ZUBSD153_001` kullanılabilir; `069` "kayıt bulunamadı" zaten var. Yeni mesaj gerekiyorsa metnini danışman `sap-message-class` ile ekleyebilir; numarayı geliştirici bildirir.
 6. **Kapsam sınırı.** `ZSD153` *İrsaliyeyi Yazdır* davranışı değişmez; 2. adım ortak bir kurala taşınırsa butonun sonucu aynı kalmalı.
 
-Transport request'i geliştirici açar; request metnine ister kimliği yazılır.
+Transport request'i geliştirici açar; request kısa metnine `SPEC-4` yazılır.
 
 ## 5. Kabul kriterleri
 
@@ -92,7 +92,7 @@ Transport request'i geliştirici açar; request metnine ister kimliği yazılır
 
 ## 6. Test verisi ve senaryo
 
-Test verisini key user sağlar; plant ve kullanıcılar **doğrulanmadı**, aşağıdakiler örnek tiptir.
+Test plant'i `5101`, PDA kullanıcısı `10497`. Plant'in ülke kodu ve kullanıcının yazıcı kaydı (`ZUBWM_T001` / `ZUBPP_T034`) testten önce kontrol edilir; S4 (veya `5101` TR ise S1) için karşı ülkeden bir plant gerekir. `5101`'de elle girilen şoför `ZUBSD_T088`'de olmalı (screen 600).
 
 | No | Senaryo | Veri | Beklenen |
 |----|---------|------|----------|
@@ -108,14 +108,15 @@ Kanıt: SP01 spool listesi, NAST işlem kaydı (VL03N › Çıktı), PDA ekran g
 
 ## 7. Öncelik ve istenen tarih
 
-- **Geliştirici:** Sufi Yıldız
+- **Talep eden:** Sufi Yıldız
+- **Geliştirici:** atanacak
 - **İstenen tarih:** 14.12.2026
-- **Öncelik:** belirtilmedi. Danışman önerisi: **yüksek**; yurtdışı sevkiyatlarda araç irsaliyesiz çıkma riski var, geçici çözüm elle baskı.
+- **Öncelik:** **yüksek**; yurtdışı sevkiyatlarda araç irsaliyesiz çıkma riski var, geçici çözüm elle baskı.
 
 ## 8. Danışmanın üstlendiği kısım
 
-- İster dosyasının yazılması ve onaya sunulması (`spec-writing`), ister kimliğinin bu pakete işlenmesi.
-- Çıktı belirlemesinin (NAST koşulları, `TNAPR`) ve `TVARVC ZUBSD_P125_ZL30_WERKS` / gerekirse yeni listenin bakımı.
+- İster `SPEC-4` yazıldı; onaya sunulması ve onay bilgisinin işlenmesi.
+- Çıktı belirlemesinin (NAST koşulları, `TNAPR`) ve `TVARVC ZUBSD_P125_ZL30_WERKS` bakımı.
 - Her PDA kullanıcısı için `ZUBWM_T001` / `ZUBPP_T034` yazıcı tanımının kontrolü.
 - Gerekirse mesaj metni (`sap-message-class`).
 - S1–S7 testleri ve kanıt dosyası (`test-scenario`).
