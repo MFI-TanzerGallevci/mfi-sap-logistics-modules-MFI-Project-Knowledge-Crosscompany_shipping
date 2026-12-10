@@ -6,8 +6,8 @@
 
 | Bilgi | Değer |
 |-------|-------|
-| İşlem kodu | `ZSD153`. SAP'deki tanımı *Shipment Order Creation Program*. İşlem kodu → program eşlemesi ADT'den okunamadı; kod içinden dolaylı doğrulandı (`_004` 5086: `sy-tcode = 'ZSD153'`; `ZUBMM_S212` *ZSD153 Ek alanlar*, `ZUBSD_S203` *Delivery Cocpit(ZSD153) Route Info*). SE93'te teyit edilecek. |
-| Bağlı işlem kodları | `ZSD230` (*Delivery Creation Maintenance*, seçim ekranı `FC01` butonu, ana program 29–31), `ZMM246` (RF ekranı, `SAPLZUBSD_FG046`, bkz. 9. bölüm) |
+| İşlem kodu | `ZSD153`. SAP'deki tanımı *Shipment Order Creation Program*. İşlem kodu → program eşlemesi kullanıcı tarafından teyit edildi; kod da `sy-tcode = 'ZSD153'` kontrol ediyor (`_004` 5086). |
+| Bağlı işlem kodları | `ZSD230` (*Delivery Creation Maintenance*, program `SAPLZUBSD_V287`, seçim ekranı `FC01` butonu, ana program 29–31), `ZMM246` (RF ekranı, `SAPLZUBSD_FG046`, bkz. 9. bölüm) |
 | Include'lar | `_001` (veri, statü ve buton sabitleri), `_002` (seçim ekranı), `_CLD` (`LCL_PO_HELPER`, `LCL_CONTROLLER`, `LCL_POP_ALV` tanımları), `_CLD01` (`LCL_CONTROLLER_GDRCP` tanımı), `_003` (form'lar, RF giriş noktaları), `_004` (sınıf implementasyonları), `_CLI01` (`LCL_CONTROLLER_GDRCP` implementasyonu) |
 | Programa bağlı olmayan include'lar | `_TOP`, `_SEL`, `_CLS`, `_FRM`, `_MOD`: başlıkları `ZUP_T080_UPDATE_*`, `ZUBSD_T009` (JIT sıra / etiket teyidi) üzerinde çalışıyor. Ana program bunları `INCLUDE` etmiyor; başka programdan kopya artık görünüyor (teyit edilecek). |
 | Yerel sınıflar | `LCL_CONTROLLER` (Sevk Emri modu, statik), `LCL_CONTROLLER_GDRCP` (Mal Girişi modu, singleton), `LCL_PO_HELPER` (`BAPI_PO_CREATE1` / `BAPI_PO_CHANGE` sarmalayıcı), `LCL_POP_ALV` (çağrısı görülmedi) |
@@ -33,7 +33,7 @@ Terim: **BİM / Ref. No** = `KYTNO`, RF'te (ZMM246) okutulan etiketlerin topland
 | `S_AL_UY`, `S_STAT` | Alıcı plant, statü | |
 | `P_ALN_UY`, `S_KYTNO3`, `S_TARIH3` | Alıcı plant, BİM, tarih | Yalnızca Mal Girişi modunda |
 | `P_RF` | RF çağrısı işareti | Her iki modda gizli; ZMM246'dan dolar |
-| `FC01` | *Alan Bakımları* | `CALL TRANSACTION 'ZSD230' WITH AUTHORITY-CHECK`. Koddaki yorum "report documentation" diyor, buton metni (*Teslimat Yaratma İşlemleri Alan Bakımları*) ve `ZUBSD_T287` etiketi aynı; ZSD230'un hangi bakımı açtığı teyit edilecek. |
+| `FC01` | *Alan Bakımları* | `CALL TRANSACTION 'ZSD230' WITH AUTHORITY-CHECK`. Koddaki yorum "report documentation" diyor, buton metni (*Teslimat Yaratma İşlemleri Alan Bakımları*) ve `ZUBSD_T287` etiketi aynı; ZSD230 `SAPLZUBSD_V287` ile bu tabloyu açar (kullanıcı teyidi). |
 
 ## 3. Mod 1 – Sevk Emri kokpiti (`P_CRDLV`)
 
@@ -182,7 +182,6 @@ Seçim ekranı olmayan tek seferlik düzeltme programı: `T294-EBELN` ve `VBELN`
 
 ## 12. Teyit edilecekler
 
-- ZSD153 → `ZUBSD_P125` ve ZSD230'un açtığı bakım (SE93).
 - Program başlığı (*PGI for each Ref. No*) ile işlem kodu metni (*Shipment Order Creation Program*) farklı; güncel işlevi işlem kodu metni karşılıyor.
 - Plant numarasıyla satıcı ana verisi (`ZD06` siparişi için).
 - `ZUBSD_DM070/071/069`, `ZUBMM_DM204` domain metinleri.

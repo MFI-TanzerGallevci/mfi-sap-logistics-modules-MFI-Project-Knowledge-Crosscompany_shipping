@@ -1,6 +1,6 @@
 # ZUBSD_FG046 – Sevk emri yaratma RF ekranları (PDA)
 
-> Durum: **Taslak**. Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Tam okunanlar: `LZUBSD_FG046TOP`, `CLD`, `PBO`, `PAI`, `FRM`, beş FM, metin havuzu ve ana include `LZUBSD_FG046CLI` (2.101 satır; yorum satırına alınmış eski `CHECK_SCANNIG`, `UPDATE_ITEMS`, `CHECK_COMPLETED_BIMS` sürümleri yalnızca tarandı). Ayrıca `ZUBSD_P125_003` (RF formları) ve `ZUBSD_CL044` tam, `ZUBSD_P125_004` yalnızca FG046 çağrı noktaları okundu. Dynpro yerleşimleri, GUI status `GUI100` ve `ZMM246` işlem kodu tanımı (SE93) ADT'de okunamadı. Satır numaraları `LZUBSD_FG046CLI` içindir.
+> Durum: **Taslak**. Kaynak: `UED_500_11000_EN`, aktif versiyon, 2026-12-10 tarihinde okundu. Tam okunanlar: `LZUBSD_FG046TOP`, `CLD`, `PBO`, `PAI`, `FRM`, beş FM, metin havuzu ve ana include `LZUBSD_FG046CLI` (2.101 satır; yorum satırına alınmış eski `CHECK_SCANNIG`, `UPDATE_ITEMS`, `CHECK_COMPLETED_BIMS` sürümleri yalnızca tarandı). Ayrıca `ZUBSD_P125_003` (RF formları) ve `ZUBSD_CL044` tam, `ZUBSD_P125_004` yalnızca FG046 çağrı noktaları okundu. Dynpro yerleşimleri, GUI status `GUI100` ADT'de okunamadı; `ZMM246` → `SAPLZUBSD_FG046` eşlemesi kullanıcı tarafından teyit edildi. Satır numaraları `LZUBSD_FG046CLI` içindir.
 
 ## 1. Özet
 
@@ -8,7 +8,7 @@ Fonksiyon grubunun açıklaması *Sevk Emri Yaratma RF (ZMM246, ZSD153)*. PDA'da
 
 - Ekranlar: 200 (lokasyon), 100 (BIM No + etiket), 300 (belge özeti), 400 (ambalaj), 500 / 600 (plaka-şoför-rota), 700 (palet sayısı), 800 (devam).
 - Mantık tek yerel sınıfta: `LCL_HELPER` (yalnızca statik metotlar). Ekran alanları `TOP`'taki global yapılarda (`GS_SCREEN01` … `GS_SCREEN07`).
-- İlk ekran kodda 200 olarak görünüyor (100'den geri 200'e döner, 200'den geri programdan çıkar). `ZMM246`'nın `SAPLZUBSD_FG046` / 0200 ile başladığı SE93'te **teyit edilecek**. SE93 kısa metni *Elterminali Etiket Çıktı Programı* (paket `ZUBMM`), FG açıklamasıyla uyuşmuyor.
+- İlk ekran kodda 200 olarak görünüyor (100'den geri 200'e döner, 200'den geri programdan çıkar). `ZMM246` → `SAPLZUBSD_FG046` kullanıcı tarafından teyit edildi. SE93 kısa metni *Elterminali Etiket Çıktı Programı* (paket `ZUBMM`) işleviyle uyuşmuyor; yalnızca metin farkı.
 
 ## 2. Fonksiyonlar
 

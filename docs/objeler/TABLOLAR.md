@@ -8,7 +8,7 @@
 |-------|-----------------|-----|-------|
 | `ZUBSD_T294` | Sevk Emri Kaynak Tablosu | Hareket | ZMM246 (PDA), ZSD153 |
 | `ZUBSD_T293` | Etiket Referans No Tablosu | Hareket | ZMM246 (PDA), ZSD153 |
-| `ZUBSD_T287` | Teslimat Yaratma İşlemleri Alan Bakımları | Ayar | `ZUBSD_V287`, büyük ihtimalle `ZSD230` (teyit edilecek) |
+| `ZUBSD_T287` | Teslimat Yaratma İşlemleri Alan Bakımları | Ayar | `ZSD230` (`SAPLZUBSD_V287`, view `ZUBSD_V287`) |
 | `ZUBSD_T324` | Delivery Cockpit (ZSD153) Route Maintenance | Ayar | `ZUBSD_V324` |
 | `ZUBSD_T327` | Delivery Transfer Cockpit Pallet Count | Ayar | `ZUBSD_V327` |
 | `ZUBSD_T315` | Sanal Depo | Ayar | `ZUBSD_V315` |
