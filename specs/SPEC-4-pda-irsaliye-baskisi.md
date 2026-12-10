@@ -4,7 +4,7 @@
 |---|---|
 | Modül | SD |
 | Talep eden | Sufi Yıldız |
-| Danışman | 53579 |
+| Danışman | sozdogan |
 | Kapsam | Geliştirici (`SAPLZUBSD_FG046` fonksiyon grubu; sınıflama onaycı tarafından doğrulanacak) |
 | Geliştirici | Atanacak |
 | Öncelik ve istenen tarih | Yüksek · 14.12.2026 |

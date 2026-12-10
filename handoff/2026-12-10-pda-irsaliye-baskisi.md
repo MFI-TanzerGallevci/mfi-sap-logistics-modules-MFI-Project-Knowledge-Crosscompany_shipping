@@ -1,6 +1,6 @@
 # Devir paketi – PDA kaydından sonra irsaliye otomatik basılmıyor (R2)
 
-**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Talep eden:** Sufi Yıldız · **Danışman:** 53579 · **Geliştirici:** atanacak · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
+**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Talep eden:** Sufi Yıldız · **Danışman:** sozdogan · **Geliştirici:** atanacak · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
 
 ## 1. İş ihtiyacı
 
