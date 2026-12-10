@@ -3,10 +3,10 @@
 | Alan | Değer |
 |---|---|
 | Modül | SD |
-| Talep eden | Henüz bilinmiyor |
-| Danışman | Henüz bilinmiyor |
+| Talep eden | Sufi Yıldız |
+| Danışman | 53579 |
 | Kapsam | Geliştirici (`SAPLZUBSD_FG046` fonksiyon grubu; sınıflama onaycı tarafından doğrulanacak) |
-| Geliştirici | Sufi Yıldız |
+| Geliştirici | Atanacak |
 | Öncelik ve istenen tarih | Yüksek · 14.12.2026 |
 | Durum | Taslak |
 
@@ -83,7 +83,7 @@ Tamamı geliştirici kapsamında. Değişiklik `SAPLZUBSD_FG046` › `LZUBSD_FG0
 
 ## Test verisi
 
-Plant, kullanıcı ve teslimatları key user sağlar (henüz bilinmiyor).
+Test plant'i `5101`, PDA kullanıcısı `10497`. Plant'in ülke kodu ve kullanıcının `ZUBWM_T001` / `ZUBPP_T034` yazıcı kaydı testten önce kontrol edilir. `5101` yurtdışıysa S1–S3, S5–S7 bu plant'te; S4 için bir TR plant'i gerekir (ya da tersi). `5101`'de elle girilen şoför `ZUBSD_T088`'de olmalı.
 
 | No | Senaryo | Beklenen |
 |----|---------|----------|

@@ -1,6 +1,6 @@
 # Devir paketi – PDA kaydından sonra irsaliye otomatik basılmıyor (R2)
 
-**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Geliştirici:** Sufi Yıldız · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
+**İster kimliği:** `SPEC-4` ([ister](../specs/SPEC-4-pda-irsaliye-baskisi.md), onay bekliyor) · **Talep eden:** Sufi Yıldız · **Danışman:** 53579 · **Geliştirici:** atanacak · **İstenen tarih:** 14.12.2026 · **Hazırlayan:** modül danışmanı · **Tarih:** 10.12.2026 · **Sistem:** `UED` (`UED_500_11000_EN`), aktif versiyon okundu
 
 ## 1. İş ihtiyacı
 
@@ -92,7 +92,7 @@ Transport request'i geliştirici açar; request kısa metnine `SPEC-4` yazılır
 
 ## 6. Test verisi ve senaryo
 
-Test verisini key user sağlar; plant ve kullanıcılar **doğrulanmadı**, aşağıdakiler örnek tiptir.
+Test plant'i `5101`, PDA kullanıcısı `10497`. Plant'in ülke kodu ve kullanıcının yazıcı kaydı (`ZUBWM_T001` / `ZUBPP_T034`) testten önce kontrol edilir; S4 (veya `5101` TR ise S1) için karşı ülkeden bir plant gerekir. `5101`'de elle girilen şoför `ZUBSD_T088`'de olmalı (screen 600).
 
 | No | Senaryo | Veri | Beklenen |
 |----|---------|------|----------|
@@ -108,7 +108,8 @@ Kanıt: SP01 spool listesi, NAST işlem kaydı (VL03N › Çıktı), PDA ekran g
 
 ## 7. Öncelik ve istenen tarih
 
-- **Geliştirici:** Sufi Yıldız
+- **Talep eden:** Sufi Yıldız
+- **Geliştirici:** atanacak
 - **İstenen tarih:** 14.12.2026
 - **Öncelik:** **yüksek**; yurtdışı sevkiyatlarda araç irsaliyesiz çıkma riski var, geçici çözüm elle baskı.
 

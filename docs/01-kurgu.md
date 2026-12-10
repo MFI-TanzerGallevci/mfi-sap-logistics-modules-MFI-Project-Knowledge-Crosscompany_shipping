@@ -188,7 +188,7 @@ Aynı plant dalındaki sabitler (`ZD06`, satıcı = plant numarası) kapsam dı�
 Teyit edildi (2026-12-10, kullanıcı):
 
 - `ZSD230` → `SAPLZUBSD_V287`, `ZSD153` → `ZUBSD_P125`, `ZMM246` → `SAPLZUBSD_FG046`; kapsam yalnızca şirketler arası akış.
-- İrsaliye: Türkiye'de GİB e-İrsaliye nedeniyle otomatik basılmıyor; yurtdışında hem PDA kaydından sonra otomatik hem ZSD153 butonuyla basılmalı (PDA tarafı R2 nedeniyle çalışmıyor). Türkiye ölçütü: gönderen plant ülke kodu `TR` (`T001W-LAND1`). R2 düzeltmesi geliştiriciye devredildi: ister `SPEC-4`, Sufi Yıldız, öncelik yüksek, istenen tarih 14.12.2026.
+- İrsaliye: Türkiye'de GİB e-İrsaliye nedeniyle otomatik basılmıyor; yurtdışında hem PDA kaydından sonra otomatik hem ZSD153 butonuyla basılmalı (PDA tarafı R2 nedeniyle çalışmıyor). Türkiye ölçütü: gönderen plant ülke kodu `TR` (`T001W-LAND1`). R2 düzeltmesi geliştiriciye devredildi: ister `SPEC-4` (talep eden Sufi Yıldız), öncelik yüksek, istenen tarih 14.12.2026.
 - Ekran 800 / 240 sn: PDA'da güvenlik ve zaman aşımı önlemi.
 - Fatura sonradan kesiliyor; programa alınması planlanıyor.
 - İptal: sanal depo devredeyse stok iptalden sonra sanal depodan geri alınıyor.
