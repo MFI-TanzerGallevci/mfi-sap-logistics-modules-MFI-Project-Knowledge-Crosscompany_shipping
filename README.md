@@ -1,6 +1,6 @@
 # Şirketler Arası Sevkiyat (Cross-Company Shipping) – Bilgi Tabanı
 
-Şirketler arası sevkiyat sürecine ait süreç ve SAP obje bilgisi. Kapsam ve lokasyonlar obje incelemesiyle netleşecek.
+Etiketli stoğun sevk emri (BİM No) ile bir üretim yerinden / depo yerinden diğerine gönderilmesine ait süreç ve SAP obje bilgisi: PDA'da etiket okutma (`ZMM246`), kokpitte belge zinciri ve mal girişi (`ZSD153`). Aynı plant (depo → depo, `ZD06` sipariş) ve farklı plant (şirketler arası, teslimat planı + ambalaj) akışlarını kapsar.
 
 ## Rehberler
 
@@ -20,7 +20,9 @@ Ekran görüntüleri `docs/img/` altında, kaynak sunumdan slayt numarasıyla (`
 
 | Doküman | Obje | İşlem kodu |
 |---------|------|------------|
-| [TABLOLAR.md](docs/objeler/TABLOLAR.md) | Tablolar ve bakımları | – |
+| [ZUBSD_P125.md](docs/objeler/ZUBSD_P125.md) | Sevk emri kokpiti (belge zinciri, geri alma, mal girişi) | `ZSD153` |
+| [ZUBSD_FG046.md](docs/objeler/ZUBSD_FG046.md) | Sevk emri RF ekranları (`SAPLZUBSD_FG046`) | `ZMM246` |
+| [TABLOLAR.md](docs/objeler/TABLOLAR.md) | Sevk emri tabloları ve bakımları | `ZSD230` (teyit edilecek) |
 
 Kaynak sistem: `UED`. Dokümanlar taslak durumundadır; objeler incelendikçe güncellenir.
 
